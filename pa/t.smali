@@ -1,0 +1,112 @@
+.class public Lpa/t;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static a:J
+
+.field public static b:Ljava/lang/String;
+
+
+# direct methods
+.method public static synthetic a(Ljava/lang/String;)Ljava/lang/String;
+    .locals 0
+
+    sput-object p0, Lpa/t;->b:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method public static b()Z
+    .locals 6
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    sget-wide v2, Lpa/t;->a:J
+
+    sub-long v2, v0, v2
+
+    const-wide/16 v4, 0x3e8
+
+    cmp-long v2, v2, v4
+
+    if-gez v2, :cond_0
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_0
+    sput-wide v0, Lpa/t;->a:J
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public static c(Landroid/content/Context;Ljava/lang/String;)V
+    .locals 2
+
+    invoke-static {}, Lpa/t;->b()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lpa/t;->b:Ljava/lang/String;
+
+    invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {}, Ly9/b;->c()Ly9/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ly9/b;->b()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    :cond_1
+    invoke-static {}, Loa/a;->m()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    const/4 p0, 0x0
+
+    invoke-static {v0, p1, p0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
+
+    sput-object p1, Lpa/t;->b:Ljava/lang/String;
+
+    goto :goto_0
+
+    :cond_2
+    new-instance v0, Lpa/t$a;
+
+    invoke-direct {v0, p0, p1}, Lpa/t$a;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+
+    invoke-static {v0}, Loa/a;->n(Ljava/lang/Runnable;)V
+
+    :goto_0
+    return-void
+.end method
